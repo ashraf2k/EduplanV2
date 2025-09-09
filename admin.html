@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPlan — Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="client.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>EduPlan — Admin Dashboard</h1>
+    <nav>
+      <a href="index.html">Parent</a>
+      <a href="teacher.html">Teacher</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Admin Login</h2>
+      <div class="grid-3">
+        <label>Username
+          <input type="text" id="a-login-username" class="input"/>
+        </label>
+        <label>Password
+          <input type="password" id="a-login-password" class="input"/>
+        </label>
+        <div class="actions">
+          <button id="btn-admin-login" class="btn">Login</button>
+        </div>
+      </div>
+      <p id="a-login-status" class="status"></p>
+    </section>
+
+    <section class="card" id="a-panel" style="display:none;">
+      <h2>Admin Panel</h2>
+
+      <div class="grid-4">
+        <label>Class
+          <select id="a-class" class="input"></select>
+        </label>
+        <label>Week (1–52)
+          <input type="number" id="a-week" class="input" min="1" max="52" />
+        </label>
+        <div class="actions">
+          <button id="btn-admin-load-plan" class="btn outline">Load Existing</button>
+          <button id="btn-admin-save-plan" class="btn">Save / Add</button>
+        </div>
+      </div>
+
+      <div class="plan-editor">
+        <div class="day-col"><h3>Monday</h3><textarea id="a-mon" class="textarea"></textarea></div>
+        <div class="day-col"><h3>Tuesday</h3><textarea id="a-tue" class="textarea"></textarea></div>
+        <div class="day-col"><h3>Wednesday</h3><textarea id="a-wed" class="textarea"></textarea></div>
+        <div class="day-col"><h3>Thursday</h3><textarea id="a-thu" class="textarea"></textarea></div>
+        <div class="day-col"><h3>Friday</h3><textarea id="a-fri" class="textarea"></textarea></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Users</h3>
+      <table id="a-users" class="table">
+        <thead><tr><th>Username</th><th>Role</th><th>Created</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="divider"></div>
+
+      <h3>Report — Teacher Submissions</h3>
+      <table id="a-report" class="table">
+        <thead>
+          <tr>
+            <th>Timestamp</th><th>Teacher</th><th>Class</th><th>Week</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> EduPlan</small>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const classSel = document.getElementById('a-class');
+      for (let i = 1; i <= 12; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = 'Class ' + i;
+        classSel.appendChild(opt);
+      }
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPlan — Teacher Portal</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="client.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>EduPlan — Teacher Portal</h1>
+    <nav>
+      <a href="index.html">Parent</a>
+      <a href="teacher.html" class="active">Teacher</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Register</h2>
+      <div class="grid-3">
+        <label>Username
+          <input type="text" id="t-reg-username" class="input" placeholder="yourname"/>
+        </label>
+        <label>Password
+          <input type="password" id="t-reg-password" class="input" placeholder="••••••••"/>
+        </label>
+        <div class="actions">
+          <button id="btn-register" class="btn">Create Account</button>
+        </div>
+      </div>
+      <p class="muted">Tip: An admin user is auto-created on first run (username: <code>admin</code>, password: <code>Admin@123</code>). Change it after login.</p>
+    </section>
+
+    <section class="card">
+      <h2>Login</h2>
+      <div class="grid-3">
+        <label>Username
+          <input type="text" id="t-login-username" class="input"/>
+        </label>
+        <label>Password
+          <input type="password" id="t-login-password" class="input"/>
+        </label>
+        <div class="actions">
+          <button id="btn-login" class="btn">Login</button>
+        </div>
+      </div>
+      <p id="t-login-status" class="status"></p>
+    </section>
+
+    <section class="card" id="t-editor" style="display:none;">
+      <h2>Weekly Plan Editor</h2>
+      <div class="grid-4">
+        <label>Class
+          <select id="t-class" class="input"></select>
+        </label>
+        <label>Week (1–52)
+          <input type="number" id="t-week" class="input" min="1" max="52" />
+        </label>
+        <div class="actions">
+          <button id="btn-load-plan" class="btn outline">Load Existing</button>
+          <button id="btn-save-plan" class="btn">Save</button>
+        </div>
+      </div>
+
+      <div class="plan-editor">
+        <div class="day-col">
+          <h3>Monday</h3>
+          <textarea id="mon" class="textarea" placeholder="Subjects / Notes for Monday"></textarea>
+        </div>
+        <div class="day-col">
+          <h3>Tuesday</h3>
+          <textarea id="tue" class="textarea" placeholder="Subjects / Notes for Tuesday"></textarea>
+        </div>
+        <div class="day-col">
+          <h3>Wednesday</h3>
+          <textarea id="wed" class="textarea" placeholder="Subjects / Notes for Wednesday"></textarea>
+        </div>
+        <div class="day-col">
+          <h3>Thursday</h3>
+          <textarea id="thu" class="textarea" placeholder="Subjects / Notes for Thursday"></textarea>
+        </div>
+        <div class="day-col">
+          <h3>Friday</h3>
+          <textarea id="fri" class="textarea" placeholder="Subjects / Notes for Friday"></textarea>
+        </div>
+      </div>
+      <p id="t-save-status" class="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> EduPlan</small>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const classSel = document.getElementById('t-class');
+      for (let i = 1; i <= 12; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = 'Class ' + i;
+        classSel.appendChild(opt);
+      }
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

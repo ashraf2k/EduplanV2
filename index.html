@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPlan — Parent View</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="client.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>EduPlan — Weekly Plans (Parent)</h1>
+    <nav>
+      <a href="index.html" class="active">Parent</a>
+      <a href="teacher.html">Teacher</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>View Weekly Plan</h2>
+      <div class="grid-3">
+        <label>Class
+          <select id="pv-class" class="input">
+            <option value="" disabled selected>Select</option>
+          </select>
+        </label>
+        <label>Week (1–52)
+          <input type="number" id="pv-week" class="input" min="1" max="52" placeholder="e.g., 1" />
+        </label>
+        <div class="actions">
+          <button id="pv-load" class="btn">Load Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Plan Preview</h3>
+      <div id="plan-display" class="plan-display">
+        <p class="muted">Choose a Class and Week, then click “Load Plan”.</p>
+      </div>
+      <div class="actions">
+        <button id="btn-download-pdf" class="btn outline">Download as PDF</button>
+        <button id="btn-download-img" class="btn">Download as Image</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> EduPlan</small>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const classSel = document.getElementById('pv-class');
+      for (let i = 1; i <= 12; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = 'Class ' + i;
+        classSel.appendChild(opt);
+      }
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
